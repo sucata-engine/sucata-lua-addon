@@ -4,6 +4,34 @@
 ---@class sucata.graphic
 sucata.graphic = {}
 
+---Paint pixels at Vector2 positions: one Vector2 or a list of them. Each pixel is a square of `size` world units. Draw phase only.
+---@param points Vector2|Vector2[] One position or a list of positions
+---@param color? number|RGBAColor|{r:number,g:number,b:number,a?:number} Handle from graphic.color, a color table, or nil for white
+---@param z_index? number Layer used for sorting (default: 0)
+---@param size? number Side of each pixel in world units (default: 1)
+---@param fixed? boolean Draw in screen space, ignoring the camera (default: false)
+function sucata.graphic.pixel(points, color, z_index, size, fixed) end
+
+---Draw a line between two Vector2 points. Draw phase only.
+---@param from Vector2 Start point
+---@param to Vector2 End point
+---@param color? number|RGBAColor|{r:number,g:number,b:number,a?:number} Handle from graphic.color, a color table, or nil for white
+---@param thickness? number Width of the line in world units (default: 1)
+---@param z_index? number Layer used for sorting (default: 0)
+---@param fixed? boolean Draw in screen space, ignoring the camera (default: false)
+function sucata.graphic.line(from, to, color, thickness, z_index, fixed) end
+
+---Draw a triangle from three Vector2 points with a fill color and an optional outline. Draw phase only.
+---@param a Vector2 First point
+---@param b Vector2 Second point
+---@param c Vector2 Third point
+---@param fill? number|RGBAColor|{r:number,g:number,b:number,a?:number}|false Fill color, nil for white, or false for no fill
+---@param z_index? number Layer used for sorting (default: 0)
+---@param fixed? boolean Draw in screen space, ignoring the camera (default: false)
+---@param outline? number|RGBAColor|{r:number,g:number,b:number,a?:number} Outline color; nil draws no outline
+---@param thickness? number Outline width in world units (default: 1)
+function sucata.graphic.triangle(a, b, c, fill, z_index, fixed, outline, thickness) end
+
 ---Draw a rectangle. Every option is positional; stop at the last one you need.
 ---The image, atlas frame and color come from the handle. With only the first six parameters the call goes straight to the engine through FFI. Draw phase only.
 ---@param texture number|string|nil Handle from load_texture, load_atlas or color, a texture path, or nil for a white rectangle

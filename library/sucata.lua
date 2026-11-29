@@ -56,6 +56,10 @@ function sucata.off_reload(callback) end
 
 ---@alias RGBAColor number[] RGBA color as {r, g, b, a?} with values 0.0-1.0; a is optional and defaults to 1.0
 
+---@class Vector2
+---@field x number
+---@field y number
+
 ---@class Rect
 ---@field x number The x position
 ---@field y number The y position
@@ -138,6 +142,8 @@ function sucata.off_reload(callback) end
 ---@field icon? string Window and executable icon as a src:// path; sucata build --icon takes precedence
 ---@field window? sucata.ManifestWindow Window settings applied before the window is created
 ---@field assets? sucata.ManifestAssets Rules sucata build uses to process assets
+---@field version? string Version of the game or addon, shown by sucata addons
+---@field addons? table<string, string> Addons by the name used with require, mapped to a source: a registry range ("^1.2.0"), "github:user/repo#^1.0.0", "git+https://host/repo.git#main" or "file:../folder"
 
 ---@class sucata.ManifestWindow
 ---@field title? string Window title (default: name, then "Sucata")
