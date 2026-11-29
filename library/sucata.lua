@@ -162,7 +162,6 @@ function sucata.off_reload(callback) end
 ---@field high_dpi? boolean Render at the display's native resolution on high-DPI screens (default: true)
 ---@field mouse_visible? boolean Show the mouse cursor (default: true)
 ---@field mouse_lock? boolean Lock the mouse cursor to the window (default: false)
----@field show_debug_info? boolean Show the engine debug window (default: false)
 
 ---@class sucata.ManifestAssets
 ---@field textures? table<string, sucata.ManifestTextureRule> Path patterns ("default", "sprites/*", "sprites/**", or an exact src:// path) mapped to texture settings

@@ -65,8 +65,9 @@ function sucata.window.get_max_fps() end
 ---Quit the application
 function sucata.window.quit() end
 
----Set whether to show debug information
----@param show boolean Whether to show debug information
+---Deprecated since 2.1: opens (true) or closes (false) the DevTools in sucata run and does nothing in a built game. Press F1 or use sucata.devtools.open() instead
+---@deprecated
+---@param show boolean Whether to open the DevTools
 function sucata.window.show_debug_info(show) end
 
 ---Set whether to keep the aspect ratio with black bars
