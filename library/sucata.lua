@@ -14,6 +14,15 @@ sucata.debug = ...
 ---@return T addon The registered addon
 function sucata.use(addon) end
 
+---Runs a function every time a file is hot reloaded while the game runs with `sucata run`
+---@param callback fun(path: string) Called with the reloaded file as a `src://` path (or the absolute path of main.lua)
+---@return fun(path: string) callback The same function, to pass to sucata.off_reload
+function sucata.on_reload(callback) end
+
+---Stops calling a function registered with sucata.on_reload
+---@param callback fun(path: string) The function returned by sucata.on_reload
+function sucata.off_reload(callback) end
+
 ---@class State
 ---@field id? number The unique identifier of the entity, will have an id when spawned
 ---@field [string] any Custom properties - you can add any field you want to the entity
@@ -122,3 +131,30 @@ function sucata.use(addon) end
 ---@class UILayoutRowProps
 ---@field widths? number[] Column widths in pixels: positive is a fixed width, negative fills remaining row space (e.g. -1 takes up the rest), 0/omitted uses the widget's default width. Row wraps to the next line after `#widths` widgets are drawn.
 ---@field height? number Row height in pixels; 0/omitted uses the widget's default height (default: 0)
+
+---The table returned by manifest.lua: game name, icon, window settings and build rules for assets
+---@class sucata.Manifest
+---@field name? string Name of the built executable, and the window title when window.title is not set (default: project folder name)
+---@field icon? string Window and executable icon as a src:// path; sucata build --icon takes precedence
+---@field window? sucata.ManifestWindow Window settings applied before the window is created
+---@field assets? sucata.ManifestAssets Rules sucata build uses to process assets
+
+---@class sucata.ManifestWindow
+---@field title? string Window title (default: name, then "Sucata")
+---@field width? number Window width in pixels (default: 800)
+---@field height? number Window height in pixels (default: 600)
+---@field vsync? boolean|number VSync (default: 1)
+---@field max_fps? number Frame rate cap, 0 = uncapped (default: 60)
+---@field keep_aspect? boolean|number 0 = off, 1 = keep aspect with bars, 2 = crop; true = 1 (default: 0)
+---@field fullscreen? boolean Start in fullscreen (default: false)
+---@field high_dpi? boolean Render at the display's native resolution on high-DPI screens (default: true)
+---@field mouse_visible? boolean Show the mouse cursor (default: true)
+---@field mouse_lock? boolean Lock the mouse cursor to the window (default: false)
+---@field show_debug_info? boolean Show the engine debug window (default: false)
+
+---@class sucata.ManifestAssets
+---@field textures? table<string, sucata.ManifestTextureRule> Path patterns ("default", "sprites/*", "sprites/**", or an exact src:// path) mapped to texture settings
+
+---@class sucata.ManifestTextureRule
+---@field max_size? number Largest width or height the image is packed with; bigger images are scaled down (default: no limit)
+---@field filter? "smooth"|"nearest" How the image is scaled down (default: "smooth")
