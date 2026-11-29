@@ -144,6 +144,12 @@ function sucata.off_reload(callback) end
 ---@field assets? sucata.ManifestAssets Rules sucata build uses to process assets
 ---@field version? string Version of the game or addon, shown by sucata addons
 ---@field addons? table<string, string> Addons by the name used with require, mapped to a source: a registry range ("^1.2.0"), "github:user/repo#^1.0.0", "git+https://host/repo.git#main" or "file:../folder"
+---@field native? table<string, string|sucata.ManifestNative> Native libraries for FFI by name, loaded with ffi.load("native://name"); sucata build copies them next to the executable
+
+---@class sucata.ManifestNative
+---@field windows? string|string[] File (or files, the first is loaded) for Windows, as src:// paths
+---@field macos? string|string[] File (or files, the first is loaded) for macOS, as src:// paths
+---@field linux? string|string[] File (or files, the first is loaded) for Linux, as src:// paths
 
 ---@class sucata.ManifestWindow
 ---@field title? string Window title (default: name, then "Sucata")
