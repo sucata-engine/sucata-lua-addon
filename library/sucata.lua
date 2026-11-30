@@ -141,6 +141,7 @@ function sucata.off_reload(callback) end
 ---@field name? string Name of the built executable, and the window title when window.title is not set (default: project folder name)
 ---@field icon? string Window and executable icon as a src:// path; sucata build --icon takes precedence
 ---@field window? sucata.ManifestWindow Window settings applied before the window is created
+---@field graphics? sucata.ManifestGraphics Sizes of the renderer resource pools
 ---@field assets? sucata.ManifestAssets Rules sucata build uses to process assets
 ---@field version? string Version of the game or addon, shown by sucata addons
 ---@field addons? table<string, string> Addons by the name used with require, mapped to a source: a registry range ("^1.2.0"), "github:user/repo#^1.0.0", "git+https://host/repo.git#main" or "file:../folder"
@@ -150,6 +151,10 @@ function sucata.off_reload(callback) end
 ---@field windows? string|string[] File (or files, the first is loaded) for Windows, as src:// paths
 ---@field macos? string|string[] File (or files, the first is loaded) for macOS, as src:// paths
 ---@field linux? string|string[] File (or files, the first is loaded) for Linux, as src:// paths
+
+---@class sucata.ManifestGraphics
+---@field image_pool_size? number How many images (textures, render targets) can exist at the same time (default: 1024)
+---@field view_pool_size? number How many views can exist at the same time, about twice image_pool_size (default: 2048)
 
 ---@class sucata.ManifestWindow
 ---@field title? string Window title (default: name, then "Sucata")
