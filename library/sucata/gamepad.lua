@@ -72,3 +72,33 @@ function sucata.gamepad.is_pressed(button, device) end
 ---@return boolean value if the button is released
 ---@return number device_used The device used
 function sucata.gamepad.is_released(button, device) end
+
+---@class sucata.gamepad.Vibration
+---@field low? number Heavy (low frequency) motor, from 0 to 1
+---@field high? number Light (high frequency) motor, from 0 to 1
+
+---Vibrate the gamepad motors. Without device, every connected gamepad vibrates
+---@param intensity number|sucata.gamepad.Vibration Strength from 0 to 1, or each motor separately
+---@param duration? number Seconds, default 0.25
+---@param device? number The number of the device
+---@return boolean vibrated true if at least one gamepad vibrated
+function sucata.gamepad.vibrate(intensity, duration, device) end
+
+---Vibrate the trigger motors (Xbox impulse triggers)
+---@param left number Left trigger strength from 0 to 1
+---@param right? number Right trigger strength, defaults to left
+---@param duration? number Seconds, default 0.25
+---@param device? number The number of the device
+---@return boolean vibrated true if at least one gamepad vibrated
+function sucata.gamepad.vibrate_triggers(left, right, duration, device) end
+
+---Stop the motor and trigger vibration
+---@param device? number The number of the device, all when omitted
+---@return boolean stopped true if a gamepad was stopped
+function sucata.gamepad.stop_vibration(device) end
+
+---Check if the gamepad supports vibration
+---@param device? number The number of the device, any connected gamepad when omitted
+---@param kind? "motors"|"triggers" Which vibration to check, default "motors"
+---@return boolean supported
+function sucata.gamepad.can_vibrate(device, kind) end
